@@ -1,0 +1,196 @@
+document.querySelector(".a").onclick = function(){
+    document.querySelector("body").classList.add("open")
+}
+document.querySelector(".fa-circle-xmark").onclick = function(){
+    document.querySelector("body").classList.remove("open")
+}
+function bag() {
+  window.location.href = "bag.html";
+}
+function belt() {
+  window.location.href = "belt.html";
+}
+function hat() {
+  window.location.href = "hat.html";
+}
+function shoes() {
+  window.location.href = "shoes.html";
+}
+function shorts() {
+  window.location.href = "shorts.html";
+}
+function sunglasses() {
+  window.location.href = "sunglasses.html";
+}
+function tanktop() {
+  window.location.href = "tankTop.html";
+}
+function wallet() {
+  window.location.href = "wallet.html";
+}
+$(document).ready(function(){
+  $('.ahmed').slick({
+    dots: true,
+    infinite: true,
+    speed: 300,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    autoplay: true , 
+    autoplaySpeed : 1500 , 
+    prevArrow : '.prev' ,
+    nextArrow :  '.next' ,
+    responsive:[
+      {
+        breakpoint:850,
+        settings:{
+         slidesToShow: 2,
+         prevArrow:false,
+         nextArrow:false,
+
+        }
+      },{
+        breakpoint:550,
+        settings:{
+         slidesToShow: 1,
+         prevArrow:false,
+         nextArrow:false,
+
+        }
+      }
+    ]
+  });
+});
+$(document).ready(function(){
+  $('.rabah').slick({
+    dots: true,
+    infinite: true,
+    speed: 300,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    autoplay: true , 
+    autoplaySpeed : 1500 , 
+    prevArrow : '.prev' ,
+    nextArrow :  '.next' ,
+    responsive:[
+      {
+        breakpoint:850,
+        settings:{
+         slidesToShow: 2,
+         prevArrow:false,
+         nextArrow:false,
+
+        }
+      },{
+        breakpoint:550,
+        settings:{
+         slidesToShow: 1,
+         prevArrow:false,
+         nextArrow:false,
+
+        }
+      }
+    ]
+  });
+});
+const menuicon =document.querySelector('.fa-bars')
+const menulist =document.querySelector('nav ul')
+
+
+menuicon.addEventListener('click',function(){
+  this.classList.toggle('open')
+  menulist.classList.toggle('open')
+  
+  
+});
+let shortsContanier=document.querySelector('.shorts .contanier')
+
+
+let cardContanier=document.querySelector('.cart_product')
+let tota =document.querySelector('.asd')
+let storedData =localStorage.getItem('cardData')
+
+
+
+if(storedData){
+    cart = JSON.parse(storedData)
+}else{
+    cart = []
+}
+// console.log(storedData);
+
+
+function addToCart(index) {
+      const productToAdd = products[index]; 
+
+
+  const existingProduct = cart.find(products => products.name === productToAdd.name);
+
+  if (existingProduct) {
+    
+    existingProduct.quantity++;
+  } else {
+    productToAdd.quantity = 1; 
+    cart.push(productToAdd);
+  }
+    displayProducts(); 
+}
+ displayProducts()
+
+function displayProducts(){
+    let totall=0
+    let totalItems =0
+  let product =cart.map((value ,index)=>{
+    totall +=value.price *value.quantity
+    totalItems +=value.quantity;
+   return `<div class="append">
+                        <div class="details_one">
+                            <img src="${value.img}" alt="">
+                            <div>
+                                <p>${ value.name}</p>
+                                <p>$${ value.price}</p>
+                            </div>
+                        </div>
+                        <div class="details_two">
+                            <div>
+                                <button id="minus"  onclick="changequantity(${index} , ${value.quantity -  1} ,${value.id})"  >-</button>
+                                 <span class=" "  >${value.quantity}</span>
+
+                                <button id="plus" onclick="changequantity(${index} , ${value.quantity + 1} , ${value.id})" >+</button>
+                            </div>
+                            <i onclick="deleteProducts(${index})" class="fa-solid fa-trash"></i>
+                        </div>
+                    </div>`
+  }).join('')
+ if( cart.length >0){
+      cardContanier.innerHTML=product
+  
+ }else{
+    cardContanier.innerHTML=`Your Cart Is Empty `
+ }
+
+      tota.innerHTML=`$${totall}`;
+      document.querySelector('.qwe').innerHTML=totalItems
+      document.querySelector('.ert').innerHTML=`$${totall}`
+      localStorage.setItem( 'cardData' , JSON.stringify( cart ))
+
+}
+function deleteProducts(index){
+    cart.splice(index,1)
+ displayProducts()
+
+}
+function changequantity(index , quantity ,id){
+    if(quantity == 0){
+        cart.splice(index,1)
+    }else{
+        cart[index].quantity = quantity ;
+        cart[index].totall = quantity * cart[index].price;
+    }
+    displayProducts()
+   
+}
+
+
+new WOW().init();
+AOS.init();
+
